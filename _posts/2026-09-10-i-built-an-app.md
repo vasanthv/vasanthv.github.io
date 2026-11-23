@@ -10,6 +10,6 @@ Sometimes, I would make a change and push it to deploy, then forget that I had p
 
 Recently, my development has brought back that same need. I give a prompt to Claude in VS Code, then totally forget that I gave it a prompt and start doing something else. I needed a reminder when it was finished.
 
-So, I built [Pushadoo](https://pushadoo.com) to send me a push notification when Claude Code has finished _combabulating_. Now, I’ve added a stop webhook to the AI agent workflow, and I get notified every time it finishes. It is not just for AI agents; this webhook can be used with CI/CD pipelines to notify you, and the use cases are endless.
+So, I built [Pushout](https://pushout.app) to send me a push notification when Claude Code has finished _combabulating_. Now, I’ve added a stop webhook to the AI agent workflow, and I get notified every time it finishes. It is not just for AI agents; this webhook can be used with CI/CD pipelines to notify you, and the use cases are endless.
 
 You can also try it out - it’s free for everyone.
