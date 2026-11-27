@@ -315,7 +315,10 @@ ul.post-list {
   margin: 2.5rem 0 0;
   padding: 0;
 }
-
+ul.post-list > li.post-list__item > a.post-list__link {
+  display: flex;
+  align-items: baseline;
+}
 .page-lede + ul.post-list {
   margin-top: 0;
 }
