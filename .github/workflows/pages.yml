@@ -38,3 +38,20 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  notify:
+    needs: [build, deploy]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          PUSHOUT_API_KEY: ${{ secrets.PUSHOUT_API_KEY }}
+          RESULT: ${{ needs.deploy.result == 'success' && 'Blog deployed' || 'Blog deploy failed' }}
+          COMMIT: ${{ github.event.head_commit.message }}
+        run: |
+          text="$RESULT: $(printf '%s' "$COMMIT" | head -n1)"
+          jq -n --arg text "${text:0:160}" '{text: $text}' |
+            curl -fsS -X POST https://pushout.app/api/push/me \
+              -H "x-api-key: $PUSHOUT_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d @-
