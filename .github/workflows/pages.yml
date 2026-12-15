@@ -51,7 +51,7 @@ jobs:
         run: |
           text="$RESULT: $(printf '%s' "$COMMIT" | head -n1)"
           jq -n --arg text "${text:0:160}" '{text: $text}' |
-            curl -fsS -X POST https://pushout.app/api/push/me \
+            curl -fsS -X POST https://pushout.app/api/push/private \
               -H "x-api-key: $PUSHOUT_API_KEY" \
               -H "Content-Type: application/json" \
               -d @-
