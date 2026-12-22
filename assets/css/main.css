@@ -76,8 +76,7 @@ a:hover {
 }
 
 [itemprop="articleBody"] a {
-  color: var(--link);
-  text-decoration-color: currentColor;
+  text-decoration-color: var(--link);
 }
 
 [itemprop="articleBody"] a:hover {
